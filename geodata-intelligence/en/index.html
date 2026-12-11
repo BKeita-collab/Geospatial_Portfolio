@@ -3,67 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="As a surveying engineer, I help teams improve the quality of their geospatial data, automate processing and use spatial analysis to guide decisions.">
-  <title>GeoData Intelligence | GIS, Data and Spatial Intelligence Consultant</title>
+  <meta name="description" content="I work on geospatial data processing, mapping and workflow automation. I’m based in the Paris region and available for primarily remote assignments.">
+  <title>GeoData Intelligence | Surveying engineer and GIS consultant</title>
   <link rel="alternate" hreflang="fr" href="../">
   <link rel="stylesheet" href="../styles.css">
-  <script src="../map.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
+  <header class="site-header">
+    <div class="wrap header-inner">
       <a class="brand" href="./">GeoData Intelligence</a>
       <nav aria-label="Main navigation">
         <a href="#services">Services</a>
+        <a href="#projects">Completed projects</a>
         <a href="#contact">Contact</a>
-        <a class="language" href="../" lang="fr" hreflang="fr">Français</a>
+        <a href="../" lang="fr" hreflang="fr">Français</a>
       </nav>
     </div>
   </header>
-  <main>
-    <div class="hero wrap">
-      <div>
-        <p class="location">Île-de-France · Remote engagements</p>
-        <h1>GIS, Data and Spatial Intelligence Consultant</h1>
-        <p>As a surveying engineer, I help teams improve the quality of their geospatial data, automate processing and use spatial analysis to guide decisions.</p>
-        <a class="button" href="#contact">Discuss your project <span aria-hidden="true">→</span></a>
-      </div>
-      <canvas class="map" width="520" height="456" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Surveying engineer and GIS consultant</h1>
+      <p>I work on geospatial data processing, mapping and workflow automation. I’m based in the Paris region and available for primarily remote assignments.</p>
     </div>
     <section id="services">
-      <div class="wrap section-grid">
-        <h2>Services</h2>
-        <div class="services">
-          <details open>
-            <summary>GIS and data quality</summary>
-            <p>Geometry validation, layer structuring and data preparation for QGIS and PostGIS. Typical deliverables include a corrected layer and an issue report.</p>
-          </details>
-          <details>
-            <summary>Automation and integration</summary>
-            <p>Python scripts, recurring imports and ETL workflows for repeatable operations. Typical deliverables include a documented script and update instructions.</p>
-          </details>
-          <details>
-            <summary>Spatial analysis</summary>
-            <p>Maps and indicators to compare locations, study accessibility and inform site selection. Typical deliverables include a comparison map and a short decision brief.</p>
-          </details>
-        </div>
-      </div>
+      <h2>Services</h2>
+      <ul class="entries">
+        <li>
+          <h3>Programming</h3>
+          <p class="tools">Python · GDAL</p>
+          <p>Build scripts to convert file formats, process raster and vector data, and check data quality.</p>
+        </li>
+        <li>
+          <h3>Geomatics</h3>
+          <p class="tools">QGIS · ArcGIS</p>
+          <p>Prepare GIS layers, carry out spatial analysis and produce maps.</p>
+        </li>
+        <li>
+          <h3>Automation</h3>
+          <p class="tools">Microsoft Power Platform</p>
+          <p>Build workflows that automate data collection, notifications and approval steps.</p>
+        </li>
+      </ul>
     </section>
-    <section id="contact" class="contact">
-      <div class="wrap section-grid">
-        <h2>Do you have a project in mind?</h2>
-        <div>
-          <p>Share your expected outcome, available data and timeline.</p>
-          <a class="button" href="https://github.com/BKeita-collab">Find me on GitHub <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
+    <section id="projects">
+      <h2>Completed projects</h2>
+      <ul class="entries">
+        <li>
+          <h3><a href="https://github.com/BKeita-collab/Geospatial_Portfolio">Mapping baccalaureate exam results in Côte d’Ivoire</a></h3>
+          <p>Prepared public data with Python and pandas and integrated it into QGIS and PostgreSQL to produce a map by region.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/BKeita-collab/PIR">Geocoding historical addresses in Paris</a></h3>
+          <p>A geocoding project focused on historical Paris addresses.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/BKeita-collab/Projet-geomatique">GNSS processing server</a></h3>
+          <p>An online processing server project for data from low-cost GNSS receivers.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p><a href="https://github.com/BKeita-collab">GitHub profile</a></p>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <span>GeoData Intelligence</span>
-      <a href="https://github.com/BKeita-collab">GitHub</a>
-    </div>
-  </footer>
 </body>
 </html>

@@ -3,67 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ingénieur géomètre, je vous aide à fiabiliser vos données géographiques, à automatiser leur traitement et à les exploiter pour vos décisions territoriales.">
-  <title>GeoData Intelligence | Consultant SIG, Data et Intelligence territoriale</title>
+  <meta name="description" content="J’interviens sur le traitement de données géographiques, la cartographie et l’automatisation de processus. Basé en Île-de-France, je suis disponible pour des missions principalement à distance.">
+  <title>GeoData Intelligence | Ingénieur géomètre et consultant SIG</title>
   <link rel="alternate" hreflang="en" href="en/">
   <link rel="stylesheet" href="styles.css">
-  <script src="map.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
+  <header class="site-header">
+    <div class="wrap header-inner">
       <a class="brand" href="./">GeoData Intelligence</a>
       <nav aria-label="Navigation principale">
-        <a href="#services">Expertises</a>
+        <a href="#services">Missions proposées</a>
+        <a href="#projects">Projets réalisés</a>
         <a href="#contact">Contact</a>
-        <a class="language" href="en/" lang="en" hreflang="en">English</a>
+        <a href="en/" lang="en" hreflang="en">English</a>
       </nav>
     </div>
   </header>
-  <main>
-    <div class="hero wrap">
-      <div>
-        <p class="location">Île-de-France · Missions à distance</p>
-        <h1>Consultant SIG, Data et Intelligence territoriale</h1>
-        <p>Ingénieur géomètre, je vous aide à fiabiliser vos données géographiques, à automatiser leur traitement et à les exploiter pour vos décisions territoriales.</p>
-        <a class="button" href="#contact">Parler de votre mission <span aria-hidden="true">→</span></a>
-      </div>
-      <canvas class="map" width="520" height="456" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Ingénieur géomètre et consultant SIG</h1>
+      <p>J’interviens sur le traitement de données géographiques, la cartographie et l’automatisation de processus. Basé en Île-de-France, je suis disponible pour des missions principalement à distance.</p>
     </div>
     <section id="services">
-      <div class="wrap section-grid">
-        <h2>Expertises</h2>
-        <div class="services">
-          <details open>
-            <summary>SIG et qualité des données</summary>
-            <p>Contrôle des géométries, structuration des couches et préparation de données pour QGIS et PostGIS. Livrable type : couche corrigée et rapport des anomalies.</p>
-          </details>
-          <details>
-            <summary>Automatisation et intégration</summary>
-            <p>Traitements Python, imports récurrents et flux ETL pour rendre vos opérations reproductibles. Livrable type : script documenté et procédure de mise à jour.</p>
-          </details>
-          <details>
-            <summary>Analyse territoriale</summary>
-            <p>Cartographie et indicateurs pour comparer des sites, étudier leur accessibilité et éclairer une implantation. Livrable type : carte comparative et note d’aide à la décision.</p>
-          </details>
-        </div>
-      </div>
+      <h2>Missions proposées</h2>
+      <ul class="entries">
+        <li>
+          <h3>Programmation</h3>
+          <p class="tools">Python · GDAL</p>
+          <p>Créer des scripts pour convertir des formats, traiter des données raster et vectorielles et contrôler la qualité des données.</p>
+        </li>
+        <li>
+          <h3>Géomatique</h3>
+          <p class="tools">QGIS · ArcGIS</p>
+          <p>Préparer des couches SIG, réaliser des analyses spatiales et produire des cartes.</p>
+        </li>
+        <li>
+          <h3>Automatisation</h3>
+          <p class="tools">Microsoft Power Platform</p>
+          <p>Mettre en place des flux de travail pour automatiser la collecte de données, les notifications et les étapes de validation.</p>
+        </li>
+      </ul>
     </section>
-    <section id="contact" class="contact">
-      <div class="wrap section-grid">
-        <h2>Vous avez une mission en tête ?</h2>
-        <div>
-          <p>Décrivez le résultat attendu, les données disponibles et votre échéance.</p>
-          <a class="button" href="https://github.com/BKeita-collab">Me retrouver sur GitHub <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
+    <section id="projects">
+      <h2>Projets réalisés</h2>
+      <ul class="entries">
+        <li>
+          <h3><a href="https://github.com/BKeita-collab/Geospatial_Portfolio">Cartographie des résultats du baccalauréat en Côte d’Ivoire</a></h3>
+          <p>Préparation de données publiques avec Python et pandas, puis intégration dans QGIS et PostgreSQL pour produire une carte par région.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/BKeita-collab/PIR">Géocodage d’adresses historiques à Paris</a></h3>
+          <p>Projet de géocodage d’anciennes adresses parisiennes.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/BKeita-collab/Projet-geomatique">Serveur de calcul GNSS</a></h3>
+          <p>Projet de serveur de calcul en ligne pour le traitement de données issues de récepteurs GNSS à bas coût.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p><a href="https://github.com/BKeita-collab">Profil GitHub</a></p>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <span>GeoData Intelligence</span>
-      <a href="https://github.com/BKeita-collab">GitHub</a>
-    </div>
-  </footer>
 </body>
 </html>
