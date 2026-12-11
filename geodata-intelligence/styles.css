@@ -3,10 +3,11 @@
   --ink: #171717;
   --muted: #4b4b4b;
   --line: #dedede;
+  --surface: #f7f7f7;
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: #fff; font: 1rem/1.6 system-ui, sans-serif; }
-.wrap { width: min(760px, calc(100% - 40px)); margin-inline: auto; }
+.wrap { width: min(960px, calc(100% - 40px)); margin-inline: auto; }
 a { color: inherit; text-underline-offset: .25em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -24,7 +25,7 @@ p { color: var(--muted); }
 .intro { padding-block: 32px 26px; }
 .intro p { margin-top: 12px; max-width: 62ch; }
 section { padding-block: 24px 28px; border-top: 1px solid var(--line); }
-.entries { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.entries { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
 .entries li { display: grid; gap: 2px; }
 .tools { font-size: .875rem; font-weight: 600; }
 @media (max-width: 420px) {
@@ -45,7 +46,6 @@ section { padding-block: 24px 28px; border-top: 1px solid var(--line); }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 16px;
   padding: 8px 14px;
   background: var(--ink);
   color: #fff;
@@ -55,14 +55,23 @@ section { padding-block: 24px 28px; border-top: 1px solid var(--line); }
 }
 .action:hover { background: #343434; }
 .action:focus-visible { outline-color: var(--ink); }
-.entries { gap: 20px; }
-.deliverable { margin-top: 3px; font-size: .9rem; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
+.intro-actions > a { display: inline-flex; align-items: center; min-height: 44px; }
+.service-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.service-list li { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.service-list .tools { margin-top: auto; font-size: .9rem; font-weight: 400; }
+.deliverable { border-top: 1px solid var(--line); padding-top: 9px; font-size: .9rem; }
+.deliverable strong, .tools strong { color: var(--ink); }
+#projects .entries { max-width: 720px; }
 .map-preview { display: grid; gap: 4px; width: min(100%, 400px); margin-block: 8px 4px; font-size: .9rem; }
 .map-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 22px; margin: 0; padding: 0; list-style: none; }
 .steps p { margin-top: 3px; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 8px 0 0; padding: 0; list-style: none; }
 .contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 740px) {
+  .service-list { grid-template-columns: 1fr; }
+}
 @media (max-width: 580px) {
   .steps { grid-template-columns: 1fr; }
 }
