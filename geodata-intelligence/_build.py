@@ -1,10 +1,12 @@
 """Generate the bilingual GitHub Pages site with python _build.py."""
 from html import escape
+import sys
 from pathlib import Path
 from posixpath import relpath
 
 
 ROOT = Path(__file__).resolve().parent
+PUBLIC_BASE = "https://bkeita-collab.github.io/Geospatial_Portfolio/geodata-intelligence/"
 GITHUB = "https://github.com/BKeita-collab"
 SECTIONS = (
     ("home", "", "", "Accueil", "Home"),
@@ -35,6 +37,11 @@ def page_path(section, lang):
 def link_to(section, lang, page):
     path = relpath(page_path(section, lang).parent, page.parent)
     return f"{path}/"
+
+
+def public_url(section, lang):
+    directory = page_path(section, lang).parent
+    return PUBLIC_BASE if directory == Path(".") else f"{PUBLIC_BASE}{directory.as_posix()}/"
 
 
 def heading(title, text=""):
@@ -213,7 +220,27 @@ def render(section, lang):
     other_lang = "en" if fr else "fr"
     other_url = link_to(section, other_lang, page)
     nav.append(f'<a class="language" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{"English" if fr else "Français"}</a>')
-    description = profile if section in ("home", "about") else f"{h2} | GeoData Intelligence"
+    descriptions = {
+        "home": ("Conseil en géomatique, programmation Python et automatisation pour vos données et vos projets cartographiques.",
+                 "GIS consulting, Python programming and automation for data and mapping projects."),
+        "about": (profile, profile),
+        "contact": ("Échanger sur une mission de géomatique, de programmation ou d’automatisation.",
+                    "Discuss a GIS, programming or automation assignment."),
+        "blog": ("Notes pratiques sur les contrôles de données SIG et la lecture des cartes.",
+                 "Practical notes on GIS data checks and map reading."),
+        "training": ("Tutoriels et parcours en autonomie pour QGIS, Python et Microsoft Power Platform.",
+                     "Self-paced tutorials for QGIS, Python and Microsoft Power Platform."),
+        "maps": (map_description, map_description),
+        "services": ("Prestations de traitement de données, de cartographie SIG et d’automatisation de processus.",
+                     "Data processing, GIS mapping and workflow automation services."),
+        "resources": ("Supports et documentations pour les outils SIG, Python et Power Platform.",
+                      "Learning materials and documentation for GIS tools, Python and Power Platform."),
+    }
+    description = descriptions[section][0 if fr else 1]
+    alternates = "\n  ".join(
+        f'<link rel="alternate" hreflang="{locale}" href="{public_url(section, locale)}">'
+        for locale in ("fr", "en")
+    )
     page_title = h2 if section != "home" else title
 
     return f'''<!doctype html>
@@ -223,8 +250,11 @@ def render(section, lang):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(description, quote=True)}">
   <title>{page_title} | GeoData Intelligence</title>
-  <link rel="alternate" hreflang="{other_lang}" href="{other_url}">
+  <link rel="canonical" href="{public_url(section, lang)}">
+  {alternates}
+  <link rel="alternate" hreflang="x-default" href="{public_url(section, "fr")}">
   <link rel="stylesheet" href="{asset}styles.css">
+  <script src="{asset}navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">{"Aller au contenu" if fr else "Skip to content"}</a>
@@ -244,9 +274,31 @@ def render(section, lang):
 '''
 
 
-if __name__ == "__main__":
+def outputs():
+    entries = {}
+    locations = []
     for lang in ("fr", "en"):
         for section, *_ in SECTIONS:
-            output = ROOT / page_path(section, lang)
+            entries[page_path(section, lang)] = render(section, lang)
+            locations.append(f"  <url><loc>{public_url(section, lang)}</loc></url>")
+    entries[Path("sitemap.xml")] = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(locations) + "\n</urlset>\n"
+    )
+    return entries
+
+
+def main(check=False):
+    for path, content in outputs().items():
+        output = ROOT / path
+        if check:
+            if not output.is_file() or output.read_text(encoding="utf-8") != content:
+                raise SystemExit(f"{path}: run python geodata-intelligence/_build.py")
+        else:
             output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(render(section, lang), encoding="utf-8")
+            output.write_text(content, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main(check="--check" in sys.argv)
