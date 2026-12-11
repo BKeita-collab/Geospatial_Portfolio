@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">GeoData Intelligence</a>
@@ -20,10 +21,12 @@
       </nav>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <div class="intro">
       <h1>Surveying engineer and GIS consultant</h1>
-      <p>I work on geospatial data processing, mapping and workflow automation. I’m based in the Paris region and available for primarily remote assignments.</p>
+      <p>I help teams improve geospatial data quality, produce maps that support decisions and automate repetitive tasks.</p>
+      <p class="location">Paris region · Primarily remote assignments</p>
+      <a class="action" href="#contact">Discuss an assignment</a>
     </div>
     <section id="services">
       <h2>Services</h2>
@@ -31,17 +34,20 @@
         <li>
           <h3>Programming</h3>
           <p class="tools">Python · GDAL</p>
-          <p>Build scripts to convert file formats, process raster and vector data, and check data quality.</p>
+          <p>Convert, process or validate batches of raster and vector data.</p>
+          <p class="deliverable"><strong>Typical deliverable</strong> · A reusable script and instructions for running it.</p>
         </li>
         <li>
           <h3>Geomatics</h3>
           <p class="tools">QGIS · ArcGIS</p>
-          <p>Prepare GIS layers, carry out spatial analysis and produce maps.</p>
+          <p>Organise GIS layers, run a spatial analysis or prepare a map.</p>
+          <p class="deliverable"><strong>Typical deliverable</strong> · An organised GIS project and exported maps or layers.</p>
         </li>
         <li>
           <h3>Automation</h3>
           <p class="tools">Microsoft Power Platform</p>
-          <p>Build workflows that automate data collection, notifications and approval steps.</p>
+          <p>Automate recurring data collection, approval steps or notifications.</p>
+          <p class="deliverable"><strong>Typical deliverable</strong> · A tested workflow and a handover guide.</p>
         </li>
       </ul>
     </section>
@@ -49,8 +55,13 @@
       <h2>Completed projects</h2>
       <ul class="entries">
         <li>
-          <h3><a href="https://github.com/BKeita-collab/Geospatial_Portfolio">Mapping baccalaureate exam results in Côte d’Ivoire</a></h3>
+          <h3>Mapping baccalaureate exam results in Côte d’Ivoire</h3>
           <p>Prepared public data with Python and pandas and integrated it into QGIS and PostgreSQL to produce a map by region.</p>
+          <a class="map-preview" href="../../image/Template_CI.png">
+            <img src="../assets/carte-baccalaureat.webp" width="960" height="679" alt="Map of baccalaureate exam results by region in Côte d’Ivoire" loading="lazy">
+            <span>Open the full-size map</span>
+          </a>
+          <p><a href="https://github.com/BKeita-collab/Geospatial_Portfolio">View the project on GitHub</a></p>
         </li>
         <li>
           <h3><a href="https://github.com/BKeita-collab/PIR">Geocoding historical addresses in Paris</a></h3>
@@ -62,9 +73,30 @@
         </li>
       </ul>
     </section>
+    <section>
+      <h2>How an assignment works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Scope</h3>
+          <p>We agree on the expected outcome, available data and deadline.</p>
+        </li>
+        <li>
+          <h3>Review</h3>
+          <p>I share an initial result so you can review the approach.</p>
+        </li>
+        <li>
+          <h3>Delivery</h3>
+          <p>I hand over the agreed files and instructions for reusing them.</p>
+        </li>
+      </ol>
+    </section>
     <section id="contact">
       <h2>Contact</h2>
-      <p><a href="https://github.com/BKeita-collab">GitHub profile</a></p>
+      <p>Share your expected outcome, available data and deadline so I can understand what you need.</p>
+      <ul class="contact-links">
+        <li><a href="https://twitter.com/bkeita_">Find me on X</a></li>
+        <li><a href="https://github.com/BKeita-collab">See my GitHub profile</a></li>
+      </ul>
     </section>
   </main>
 </body>

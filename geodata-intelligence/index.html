@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">GeoData Intelligence</a>
@@ -20,10 +21,12 @@
       </nav>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <div class="intro">
       <h1>Ingénieur géomètre et consultant SIG</h1>
-      <p>J’interviens sur le traitement de données géographiques, la cartographie et l’automatisation de processus. Basé en Île-de-France, je suis disponible pour des missions principalement à distance.</p>
+      <p>J’aide les équipes à fiabiliser leurs données géographiques, à produire des cartes utiles à la décision et à automatiser les tâches répétitives.</p>
+      <p class="location">Île-de-France · Missions principalement à distance</p>
+      <a class="action" href="#contact">Discuter d’une mission</a>
     </div>
     <section id="services">
       <h2>Missions proposées</h2>
@@ -31,17 +34,20 @@
         <li>
           <h3>Programmation</h3>
           <p class="tools">Python · GDAL</p>
-          <p>Créer des scripts pour convertir des formats, traiter des données raster et vectorielles et contrôler la qualité des données.</p>
+          <p>Convertir, traiter ou contrôler des lots de données raster et vectorielles.</p>
+          <p class="deliverable"><strong>Livrable type</strong> · Un script réutilisable et une notice d’exécution.</p>
         </li>
         <li>
           <h3>Géomatique</h3>
           <p class="tools">QGIS · ArcGIS</p>
-          <p>Préparer des couches SIG, réaliser des analyses spatiales et produire des cartes.</p>
+          <p>Structurer vos couches SIG, réaliser une analyse spatiale ou mettre en forme une carte.</p>
+          <p class="deliverable"><strong>Livrable type</strong> · Un projet SIG organisé et les cartes ou couches exportées.</p>
         </li>
         <li>
           <h3>Automatisation</h3>
           <p class="tools">Microsoft Power Platform</p>
-          <p>Mettre en place des flux de travail pour automatiser la collecte de données, les notifications et les étapes de validation.</p>
+          <p>Automatiser une collecte, une validation ou des notifications récurrentes.</p>
+          <p class="deliverable"><strong>Livrable type</strong> · Un flux testé et un guide de reprise.</p>
         </li>
       </ul>
     </section>
@@ -49,8 +55,13 @@
       <h2>Projets réalisés</h2>
       <ul class="entries">
         <li>
-          <h3><a href="https://github.com/BKeita-collab/Geospatial_Portfolio">Cartographie des résultats du baccalauréat en Côte d’Ivoire</a></h3>
+          <h3>Cartographie des résultats du baccalauréat en Côte d’Ivoire</h3>
           <p>Préparation de données publiques avec Python et pandas, puis intégration dans QGIS et PostgreSQL pour produire une carte par région.</p>
+          <a class="map-preview" href="../image/Template_CI.png">
+            <img src="assets/carte-baccalaureat.webp" width="960" height="679" alt="Carte des résultats du baccalauréat par région en Côte d’Ivoire" loading="lazy">
+            <span>Ouvrir la carte en grand</span>
+          </a>
+          <p><a href="https://github.com/BKeita-collab/Geospatial_Portfolio">Voir le projet sur GitHub</a></p>
         </li>
         <li>
           <h3><a href="https://github.com/BKeita-collab/PIR">Géocodage d’adresses historiques à Paris</a></h3>
@@ -62,9 +73,30 @@
         </li>
       </ul>
     </section>
+    <section>
+      <h2>Comment se déroule une mission ?</h2>
+      <ol class="steps">
+        <li>
+          <h3>Cadrage</h3>
+          <p>Nous définissons le résultat attendu, les données disponibles et l’échéance.</p>
+        </li>
+        <li>
+          <h3>Validation</h3>
+          <p>Je vous présente un premier résultat pour valider l’approche.</p>
+        </li>
+        <li>
+          <h3>Livraison</h3>
+          <p>Je remets les fichiers convenus et les instructions pour les réutiliser.</p>
+        </li>
+      </ol>
+    </section>
     <section id="contact">
       <h2>Contact</h2>
-      <p><a href="https://github.com/BKeita-collab">Profil GitHub</a></p>
+      <p>Indiquez le résultat attendu, les données dont vous disposez et votre échéance. Ces éléments me permettront de cerner votre besoin.</p>
+      <ul class="contact-links">
+        <li><a href="https://twitter.com/bkeita_">Me retrouver sur X</a></li>
+        <li><a href="https://github.com/BKeita-collab">Voir mon profil GitHub</a></li>
+      </ul>
     </section>
   </main>
 </body>
