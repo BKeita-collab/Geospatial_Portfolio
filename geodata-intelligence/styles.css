@@ -10,7 +10,7 @@ body { margin: 0; color: var(--ink); background: #fff; font: 1rem/1.65 system-ui
 .wrap { width: min(1056px, calc(100% - 40px)); margin-inline: auto; }
 a { color: inherit; text-underline-offset: .26em; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .skip-link { position: absolute; z-index: 1; top: 8px; left: 8px; padding: 8px 12px; background: #fff; transform: translateY(calc(-100% - 8px)); }
 .skip-link:focus { transform: none; }
 .site-header { border-bottom: 1px solid var(--line); }
@@ -66,7 +66,7 @@ section, .note { padding-block: 24px; border-top: 1px solid var(--line); margin-
 .nav-group .link-list { position: absolute; z-index: 1; top: 100%; left: 0; width: min(250px, 80vw); margin: 0; padding: 4px 10px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
 .nav-group:last-of-type .link-list { right: 0; left: auto; }
 .nav-group .link-list li + li { margin: 0; border-top: 1px solid var(--line); }
-@media (max-width: 740px) {
+@media (max-width: 960px) {
   .nav-group details { position: static; }
   nav { position: relative; }
   .nav-group { position: static; }
