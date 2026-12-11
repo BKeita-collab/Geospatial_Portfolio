@@ -190,7 +190,7 @@ def render(section, lang):
         text = ("Pour discuter d’une mission, indiquez le résultat attendu, les données disponibles et votre échéance."
                 if fr else "To discuss an assignment, share the expected outcome, available data and deadline.")
         content = heading(h2, text) + links((
-            ("Me retrouver sur X" if fr else "Find me on X", "https://twitter.com/bkeita_"),
+            ("Me retrouver sur X" if fr else "Find me on X", "https://x.com/bkeita_"),
             ("Voir mon profil GitHub" if fr else "View my GitHub profile", GITHUB),
         ))
 
