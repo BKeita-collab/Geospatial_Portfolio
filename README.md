@@ -1,6 +1,12 @@
 # Geospatial_Portfolio
 Basic Geospatial portfolio: Check out the website here: [https://bkeita-collab.github.io/Geospatial_Portfolio/](https://bkeita-collab.github.io/Geospatial_Portfolio/)
 
+## Atlas scolaire de Côte d’Ivoire · Côte d’Ivoire School Atlas
+
+Explore school enrolment and compare the results of the social programme across 33 territories and 14 districts.
+
+<a href="https://bkeita-collab.github.io/Geospatial_Portfolio/geodata-intelligence/atlas-scolaire/index.html" target="_blank" rel="noopener noreferrer" lang="fr">Ouvrir l’atlas en français ↗</a> · <a href="https://bkeita-collab.github.io/Geospatial_Portfolio/geodata-intelligence/atlas-scolaire/en.html" target="_blank" rel="noopener noreferrer" lang="en">Open the atlas in English ↗</a>
+
 # Project 1: Mapping of Baccalaureat result in Côte d'Ivoire by Region
 
 In this project, we use data from diverse sources:
