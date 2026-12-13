@@ -101,6 +101,12 @@ def render(section, lang):
         "Suivez l’évolution des effectifs scolaires de 2018 à 2021. Comparez ensuite les réalisations du programme social de 2023 à juin 2024 dans 33 territoires et 14 districts."
         if fr else "Explore school enrolment from 2018 to 2021. Compare the results of the social programme from 2023 to June 2024 across 33 territories and 14 districts."
     )
+    walking_label = "Explorer l’accès à pied" if fr else "Explore walking access"
+    walking_note = (
+        "Estimation vers 2020 pour les enfants de 6 à 11 ans dans 33 territoires. Les résultats du N’Zi et du Worodougou restent à valider."
+        if fr else "Estimated walking access around 2020 for children aged 6–11 in 33 areas. Results for N’Zi and Worodougou are pending review."
+    )
+    walking_cta = f'''<p>{walking_note}</p><p><a class="action" href="{atlas_url}#view=4" target="_blank" rel="noopener noreferrer">{walking_label} ↗</a></p>'''
     atlas_button = (
         f'<a class="action" href="{atlas_url}" target="_blank" rel="noopener noreferrer">'
         + ("Ouvrir l’atlas dans un nouvel onglet" if fr else "Open the atlas in a new tab") + "</a>"
@@ -133,6 +139,7 @@ def render(section, lang):
 <section id="projects"><h2>{"Réalisations cartographiques" if fr else "Featured mapping projects"}</h2>
 <h3>{atlas_title}</h3><p>{atlas_description}</p>
 <p>{atlas_button}</p>
+{walking_cta}
 <p><a href="{maps}#baccalaureat">{map_title}</a></p>
 <p>{map_description}</p></section>
 <section id="contact"><h2>{"Parlons de votre projet" if fr else "Let’s talk about your project"}</h2>{button}</section>'''
@@ -161,7 +168,8 @@ def render(section, lang):
         map_url = f"{asset}../image/Template_CI.png"
         content = f'''{heading(h2)}
 <section id="atlas-scolaire"><h2>{atlas_title}</h2><p>{atlas_description}</p>
-<p>{atlas_button}</p></section>
+<p>{atlas_button}</p>
+{walking_cta}</section>
 <section id="baccalaureat"><h2>{map_title}</h2><p>{map_description}</p>
 <a class="map-preview" href="{map_url}"><img src="{asset}assets/carte-baccalaureat.webp" width="960" height="679" alt="{map_title}"><span>{"Ouvrir la carte en grand" if fr else "Open the full-size map"}</span></a>
 <p><a href="{GITHUB}/Geospatial_Portfolio">{"Voir le projet sur GitHub" if fr else "View the project on GitHub"}</a></p></section>

@@ -1,4 +1,4 @@
-/* Palette commune aux graphiques, boutons et indicateurs. */
+/* Shared palette for charts, buttons and indicators. */
 :root{--ink:#112c50;--muted:#50617a;--blue:#174ea8;--green:#00796f;--a:#205bb9;--b:#007c74;--line:#d6e0ed;--wash:#eef4fd}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:#f4f7fb;font:0.875rem/1.5 "Open Sans",Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
@@ -16,6 +16,7 @@ button:disabled{opacity:.65}
 .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .row,.top,.brand,nav,#options,.country,.legend,.filters,.switch{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .row,.top,.filters{justify-content:space-between}
+/* Theme navigation and active state. */
 header{background:white;border-bottom:1px solid var(--line)}
 .brand{font-size:1.25rem;font-weight:700;letter-spacing:normal;gap:10px}
 nav{gap:20px}
@@ -54,7 +55,7 @@ article .metric{display:flex;align-items:center;gap:8px;font-weight:600}
 .switch svg{width:17px}
 .legend{gap:22px;color:var(--ink)}
 .key:before{content:"";display:inline-block;width:12px;height:12px;background:var(--color);border-radius:3px;margin-right:7px}
-/* Colonnes en HTML pour conserver une taille de texte lisible sur mobile. */
+/* HTML columns keep labels readable on mobile screens. */
 .plot{display:flex;align-items:flex-end;height:253px;position:relative;border-bottom:1px solid #a9bad3;background:repeating-linear-gradient(to top,#e2e8f1 0 1px,transparent 1px 25%);margin:8px 0 42px}
 .col{width:100%;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;position:relative}
 .col b{margin-bottom:6px;white-space:nowrap}
@@ -74,12 +75,14 @@ article .metric{display:flex;align-items:center;gap:8px;font-weight:600}
 .track{grid-column:2/-1;background:#edf2f8;height:8px;border-radius:4px}
 .track span{display:block;background:var(--a);height:100%;border-radius:4px}
 #more{margin-top:8px;width:100%;border:1px solid #bdcfe8}
+/* Accessible table and alignment of numeric columns. */
 table{width:100%;border-collapse:collapse;font-size:0.875rem}
 td,th{padding:13px 6px;text-align:right;border-bottom:1px solid var(--line)}
 th:first-child{text-align:left}
 thead{background:var(--wash)}
 footer{padding:24px 0 36px}
 footer p{margin-top:5px}
+/* Download and source information dialogs. */
 dialog{max-width:min(94%,615px);padding:26px;color:var(--ink);max-height:88dvh}
 dialog::backdrop{background:#081f43a8}
 dialog p,dialog label,h3,summary,#download{margin-top:16px}
@@ -87,6 +90,7 @@ dialog form button{float:right;background:var(--wash);margin:-8px 0 6px 6px}
 .close{font-size:25px}
 summary{cursor:pointer;color:var(--blue)}
 #codes{font-size:0.875rem;line-height:1.9}
+/* Rearrange panels progressively as the available width decreases. */
 @media(max-width:1060px){
 article{padding:18px}
 .ring{width:70px}
@@ -106,7 +110,7 @@ nav button{padding:13px 14px}
 #reset{padding:8px}
 }
 @media(max-width:720px){
-/* Conserver des champs confortables au toucher et éviter le zoom automatique. */
+/* Keep controls comfortable to tap and prevent automatic zoom. */
 input,select{font-size:1rem}
 #metrics{grid-template-columns:1fr 1fr}
 article:first-child{grid-column:1/-1}
@@ -141,6 +145,7 @@ th,td{font-size:13px;padding:12px 3px}
 th,td{font-size:12px;padding:10px 1px}
 .panels section{padding:12px}
 }
+/* Preserve a visible selection indicator in forced colours mode. */
 @media(forced-colors:active){[aria-pressed=true]{outline:2px solid Highlight}.bar,.track span{border:2px solid CanvasText}}
 .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .project{display:grid;grid-template-columns:1fr auto;margin:15px 0;gap:6px}
@@ -153,11 +158,11 @@ main:focus{outline:none;box-shadow:none}
 @media(min-width:901px){.panels section:first-child{min-height:510px}}
 @media(max-width:430px){.heading h1{font-size:1.5rem}.switch button{min-height:44px}}
 
-/* Open Sans est un peu plus large que la police système sur macOS. */
+/* Open Sans is slightly wider than the macOS system font. */
 @media(max-width:980px){.ring{display:none}}
 @media(max-width:480px){#options:has(#sector){grid-template-columns:1fr}#options label{grid-column:1/-1}}
 @media(max-width:360px){.col b,.col small{font-size:11px}th,td{font-size:11px}nav button{padding-inline:1px}}
-/* Carte vectorielle locale. Le profil de zone offre les mêmes actions au clavier. */
+/* Local vector map. The area profile offers equivalent keyboard controls. */
 .geoCanvas{position:relative;background:linear-gradient(160deg,#f8fbff,#edf5fc);border:1px solid #d5e4f0;border-radius:12px}
 #mapSvg{width:100%;display:block;max-height:530px;text-anchor:middle}
 .land path{stroke:#728ca9;stroke-width:1;cursor:pointer;vector-effect:non-scaling-stroke}
@@ -184,10 +189,18 @@ main:focus{outline:none;box-shadow:none}
 @media(max-width:600px){#mapSelection{display:block;position:static;text-align:center}}
 #values:not(.sr){max-width:100%;overflow-x:auto}
 #values th:first-child{overflow-wrap:anywhere}
+.accessKey{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin:12px 0}
+.accessKey i{display:inline-block;width:16px;height:12px;margin-right:5px;border:1px solid #264a5a55;border-radius:3px}
+.rates text{font-size:13px;font-weight:700}
+.reviewNote,.reviewArea{color:#7d370d;background:#fff2da;border-radius:5px;padding:5px 8px}
+.reviewArea{border:1px solid #d5a469;margin:3px 2px 6px;min-height:36px}
+@media(max-width:720px){nav button:last-child{grid-column:1/-1}#options:has(#accessScope) label{grid-column:auto}}
+@media(max-width:420px){#options:has(#accessScope){grid-template-columns:1fr}}
 
-/* Le lien reste accessible dans les deux sens, y compris au clavier. */
+/* Keep the language link accessible in both directions, including by keyboard. */
 .actions{display:flex;align-items:center;gap:12px}
 #language{font-size:0.875rem;color:var(--blue);font-weight:600;padding:11px 8px;text-underline-offset:4px}
+/* On small screens, move themes below the brand and language link. */
 @media(max-width:1060px){nav{order:3;width:100%;justify-content:center}nav button{padding-block:12px}.top{padding-top:8px;gap:5px}}
 @media(max-width:550px){.actions{gap:0}#info{font-size:13px}#info svg{display:none}#language{font-size:14px;padding-inline:5px}.brand{font-size:16px}.brand svg{width:26px}}
 @media(max-width:390px){.top{justify-content:center;gap:0 12px}.brand{width:100%;justify-content:center}nav{justify-content:space-between}nav button{font-size:13px;padding-inline:3px}}

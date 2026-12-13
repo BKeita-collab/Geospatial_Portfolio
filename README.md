@@ -3,6 +3,8 @@ Basic Geospatial portfolio: Check out the website here: [https://bkeita-collab.g
 
 ## Atlas scolaire de Côte d’Ivoire · Côte d’Ivoire School Atlas
 
+[Explore walking access to primary schools](https://bkeita-collab.github.io/Geospatial_Portfolio/geodata-intelligence/atlas-scolaire/en.html#view=4) across 33 areas. Estimates for N’Zi and Worodougou are pending review.
+
 Explore school enrolment and compare the results of the social programme across 33 territories and 14 districts.
 
 <a href="https://bkeita-collab.github.io/Geospatial_Portfolio/geodata-intelligence/atlas-scolaire/index.html" target="_blank" rel="noopener noreferrer" lang="fr">Ouvrir l’atlas en français ↗</a> · <a href="https://bkeita-collab.github.io/Geospatial_Portfolio/geodata-intelligence/atlas-scolaire/en.html" target="_blank" rel="noopener noreferrer" lang="en">Open the atlas in English ↗</a>
