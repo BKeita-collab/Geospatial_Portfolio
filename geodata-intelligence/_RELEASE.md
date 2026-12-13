@@ -3,8 +3,8 @@
 ## Vérifications avant fusion
 
 - Modifier le contenu dans `_build.py`, régénérer les pages avec `python3 geodata-intelligence/_build.py` et versionner les sorties.
-- Exécuter `python3 geodata-intelligence/_check.py` et `node --check geodata-intelligence/navigation.js`. Le workflow GitHub exécute ces mêmes contrôles sur la branche de préproduction et la pull request.
-- Tester l’accueil, le choix d’une prestation et le contact dans les deux langues. Ouvrir les sous-menus au clavier, vérifier la carte et contrôler l’affichage à 320 px et sur ordinateur.
+- Exécuter `python3 geodata-intelligence/_check.py`. Le workflow GitHub exécute ces mêmes contrôles sur la branche de préproduction et la pull request.
+- Tester l’accueil, le choix d’une prestation et le contact dans les deux langues. Parcourir les liens au clavier, vérifier la carte et contrôler l’affichage à 320 px et sur ordinateur.
 - Faire valider les textes publics et le canal sur lequel les prospects pourront envoyer une demande. La page affiche actuellement les profils X et GitHub.
 - Comparer la branche avec `main`. Publier après recette et accord sur la mise en ligne.
 

@@ -66,9 +66,8 @@ def render(section, lang):
     page = page_path(section, lang)
     asset = relpath(".", page.parent) + "/"
     contact = link_to("contact", lang, page)
-    offer_page = link_to("services", lang, page)
     maps = link_to("maps", lang, page)
-    button_label = "Discuter d’une mission" if fr else "Discuss an assignment"
+    button_label = "Me contacter" if fr else "Get in touch"
     button = f'<a class="action" href="{contact}">{button_label}</a>'
     profile = ("Ingénieur géomètre et consultant SIG en Île-de-France, j’interviens principalement à distance."
                if fr else "I’m a surveying engineer and GIS consultant based in the Paris region. I work primarily remotely.")
@@ -109,7 +108,7 @@ def render(section, lang):
     walking_cta = f'''<p>{walking_note}</p><p><a class="action" href="{atlas_url}#view=4" target="_blank" rel="noopener noreferrer">{walking_label} ↗</a></p>'''
     atlas_button = (
         f'<a class="action" href="{atlas_url}" target="_blank" rel="noopener noreferrer">'
-        + ("Ouvrir l’atlas dans un nouvel onglet" if fr else "Open the atlas in a new tab") + "</a>"
+        + ("Ouvrir l’atlas ↗" if fr else "Open the atlas ↗") + "</a>"
     )
     map_title = ("Résultats du baccalauréat en Côte d’Ivoire" if fr
                  else "Baccalaureate exam results in Côte d’Ivoire")
@@ -124,25 +123,29 @@ def render(section, lang):
     h2 = next(row[3 if fr else 4] for row in SECTIONS if row[0] == section)
 
     if section == "home":
-        title = "Conseil en géomatique et automatisation" if fr else "GIS and automation consulting"
-        intro = ("Je vous aide à préparer vos données géographiques, à produire des cartes et à automatiser les tâches répétitives."
-                 if fr else "I help you prepare geospatial data, produce maps and automate repetitive tasks.")
-        service_cards = cards([
-            (f'<a href="{offer_page}#{key}">{name}</a>',
-             f"<p>{detail}</p>")
-            for key, name, _, detail, _ in offers
-        ])
-        content = f'''{heading(title, intro)}
-<p>{profile}</p>
-<div class="intro-actions">{button}<a href="#services">{"Voir les services" if fr else "Browse services"}</a></div>
-<section id="services"><h2>Services</h2>{service_cards}</section>
-<section id="projects"><h2>{"Réalisations cartographiques" if fr else "Featured mapping projects"}</h2>
-<h3>{atlas_title}</h3><p>{atlas_description}</p>
-<p>{atlas_button}</p>
-{walking_cta}
-<p><a href="{maps}#baccalaureat">{map_title}</a></p>
-<p>{map_description}</p></section>
-<section id="contact"><h2>{"Parlons de votre projet" if fr else "Let’s talk about your project"}</h2>{button}</section>'''
+        title = "Géomatique et automatisation" if fr else "GIS and automation"
+        intro = ("Je prépare vos données géographiques, crée vos cartes et automatise vos traitements."
+                 if fr else "I prepare your geospatial data, create maps and automate repetitive tasks.")
+        content = f'''<div class="hero">
+  <h1>{title}</h1>
+  <p>{intro}</p>
+  {button}
+</div>
+<section id="projects">
+  <h2>{"Projets en Côte d’Ivoire" if fr else "Projects in Côte d’Ivoire"}</h2>
+  <a class="project" href="{atlas_url}" target="_blank" rel="noopener noreferrer">
+    <span aria-hidden="true">01</span>
+    <div><h3>{"Atlas scolaire" if fr else "School atlas"}</h3>
+    <p>{"Effectifs et accès à pied aux écoles primaires" if fr else "Enrolment and walking access to primary schools"}</p></div>
+    <span aria-hidden="true">↗</span>
+  </a>
+  <a class="project" href="{maps}#baccalaureat">
+    <span aria-hidden="true">02</span>
+    <div><h3>{"Résultats du baccalauréat" if fr else "Baccalaureate results"}</h3>
+    <p>{"Comparaison par région" if fr else "Comparison by region"}</p></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</section>'''
     elif section == "about":
         work = (
             (("Cadrage", "Nous convenons de l’objectif, des données disponibles et du résultat attendu."),
@@ -216,32 +219,21 @@ def render(section, lang):
             ("Voir mon profil GitHub" if fr else "View my GitHub profile", GITHUB),
         ))
 
-    submenus = {
-        "maps": [("atlas-scolaire", atlas_title), ("baccalaureat", map_title)],
-        "services": [(key, name) for key, name, *_ in offers],
-        "resources": [
-            ("code", "Code et supports publics" if fr else "Public code and materials"),
-            ("documentation", "Documentation des outils" if fr else "Tool documentation"),
-        ],
-    }
-    nav = []
-    for key, _, _, label_fr, label_en in SECTIONS:
-        label = label_fr if fr else label_en
-        url = link_to(key, lang, page)
-        active = ' aria-current="page"' if key == section else ''
-        main_link = f'<a href="{url}"{active}>{label}</a>'
-        if key in submenus:
-            description = f"Sous-menu {label}" if fr else f"{label} submenu"
-            children = links([(name, f"{url}#{fragment}") for fragment, name in submenus[key]])
-            main_link = (
-                f'<div class="nav-group">{main_link}<details>'
-                f'<summary aria-label="{description}"><span aria-hidden="true"></span></summary>'
-                f'{children}</details></div>'
-            )
-        nav.append(main_link)
+    def current(key):
+        return ' aria-current="page"' if key == section else ''
+
+    labels = {row[0]: row[3 if fr else 4] for row in SECTIONS}
+    labels["maps"] = "Projets" if fr else "Projects"
+
+    def menu(keys):
+        return [f'<a href="{link_to(key, lang, page)}"{current(key)}>{labels[key]}</a>'
+                for key in keys]
+
+    nav = menu(("maps", "services", "contact"))
+    footer = menu(("about", "blog", "training", "resources"))
     other_lang = "en" if fr else "fr"
     other_url = link_to(section, other_lang, page)
-    nav.append(f'<a class="language" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{"English" if fr else "Français"}</a>')
+    nav.append(f'<a class="language" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{other_lang.upper()}</a>')
     descriptions = {
         "home": ("Conseil en géomatique, programmation Python et automatisation pour vos données et vos projets cartographiques.",
                  "GIS consulting, Python programming and automation for data and mapping projects."),
@@ -276,13 +268,12 @@ def render(section, lang):
   {alternates}
   <link rel="alternate" hreflang="x-default" href="{public_url(section, "fr")}">
   <link rel="stylesheet" href="{asset}styles.css">
-  <script src="{asset}navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">{"Aller au contenu" if fr else "Skip to content"}</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{link_to("home", lang, page)}">GeoData Intelligence</a>
+      <a class="brand" href="{link_to("home", lang, page)}"{current("home")}>GeoData Intelligence</a>
       <nav aria-label="{"Navigation principale" if fr else "Main navigation"}">
         {chr(10).join(nav)}
       </nav>
@@ -291,6 +282,7 @@ def render(section, lang):
   <main id="main" class="wrap" tabindex="-1">
     {content}
   </main>
+  <footer class="wrap">{chr(10).join(footer)}</footer>
 </body>
 </html>
 '''
